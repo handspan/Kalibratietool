@@ -1,0 +1,4 @@
+# Netlify-instellingen voor de website (Base directory: website)
+[build]
+  publish = "."
+  command = "echo 'statische site'"
