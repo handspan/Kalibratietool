@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
-import { fetchInstrumentByCode, fetchLabs, logActivity, signedUrl, INSTRUMENT_SELECT } from '../lib/data'
+import { fetchInstrumentByCode, fetchLabs, logActivity, signedUrl, safeFileName, INSTRUMENT_SELECT } from '../lib/data'
 import { statusOf, STATUS, statusReason, formatDate } from '../lib/status'
 import Icon from '../components/Icon'
 
@@ -52,6 +52,28 @@ export default function InstrumentDetail() {
     if (!error && action) await logActivity(company.id, inst.id, action, details)
     setBusy(false); setDialog(null)
     if (error) alert('Opslaan is niet gelukt: ' + error.message)
+    load()
+  }
+
+  async function replacePhoto(file) {
+    setBusy(true)
+    const old = inst.photo_path
+    const path = `${company.id}/${inst.id}/${Date.now()}-${safeFileName(file.name)}`
+    const up = await supabase.storage.from('photos').upload(path, file)
+    if (up.error) { setBusy(false); alert('Uploaden is niet gelukt: ' + up.error.message); return }
+    await supabase.from('instruments').update({ photo_path: path }).eq('id', inst.id)
+    if (old) await supabase.storage.from('photos').remove([old])
+    setBusy(false)
+    load()
+  }
+
+  async function removePhoto() {
+    if (!confirm('Foto verwijderen?')) return
+    setBusy(true)
+    const old = inst.photo_path
+    await supabase.from('instruments').update({ photo_path: null }).eq('id', inst.id)
+    if (old) await supabase.storage.from('photos').remove([old])
+    setBusy(false); setPhoto(null)
     load()
   }
 
@@ -131,8 +153,20 @@ export default function InstrumentDetail() {
       )}
 
       <div className="grid gap-5 md:grid-cols-[220px_1fr]">
-        <div className="panel flex aspect-square items-center justify-center overflow-hidden">
-          {photo ? <img src={photo} alt={inst.name} className="h-full w-full object-cover" /> : <span className="text-sm text-slate">Geen foto</span>}
+        <div>
+          <div className="panel flex aspect-square items-center justify-center overflow-hidden">
+            {photo ? <img src={photo} alt={inst.name} className="h-full w-full object-cover" /> : <span className="text-sm text-slate">Geen foto</span>}
+          </div>
+          {isAdmin && (
+            <div className="mt-2 flex items-center justify-between gap-2 text-sm">
+              <label className="cursor-pointer font-semibold text-machine hover:underline">
+                {busy ? 'Bezig…' : inst.photo_path ? 'Foto vervangen' : 'Foto toevoegen'}
+                <input type="file" accept="image/*" className="sr-only" disabled={busy}
+                  onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) replacePhoto(f) }} />
+              </label>
+              {inst.photo_path && <button onClick={removePhoto} disabled={busy} className="text-bad hover:underline">Verwijderen</button>}
+            </div>
+          )}
         </div>
         <dl className="panel grid grid-cols-2 gap-x-4 gap-y-3 p-4 text-[15px]">
           <Field k="Laatste kalibratie" v={formatDate(inst.last_calibration)} />

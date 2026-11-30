@@ -148,7 +148,7 @@ export default function InstrumentForm() {
           </div>
         )}
         <div className="md:col-span-2">
-          <label className="label" htmlFor="photo">Foto</label>
+          <label className="label" htmlFor="photo">{id ? 'Foto vervangen (laat leeg om de huidige te houden)' : 'Foto'}</label>
           <input id="photo" type="file" accept="image/*" capture="environment" className="field"
             onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
         </div>
