@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
+import LabPicker from '../components/LabPicker'
 
 export default function Settings() {
   const { company, refresh, user } = useAuth()
@@ -26,24 +27,7 @@ export default function Settings() {
         <button className="btn-primary">{saved ? 'Opgeslagen' : 'Opslaan'}</button>
       </form>
 
-      <SimpleList
-        title="Kalibratielabs"
-        intro="De labs waar je meetmiddelen naartoe stuurt. Je kiest per meetmiddel zelf welk lab."
-        table="labs"
-        companyId={company.id}
-        fields={[
-          { key: 'name', label: 'Naam lab', required: true },
-          { key: 'contact_person', label: 'Contactpersoon' },
-          { key: 'email', label: 'E-mail', type: 'email' },
-          { key: 'phone', label: 'Telefoon' },
-        ]}
-        render={(l) => (
-          <>
-            <span className="font-medium">{l.name}</span>
-            <span className="text-sm text-slate">{[l.contact_person, l.email, l.phone].filter(Boolean).join(', ')}</span>
-          </>
-        )}
-      />
+      <Labs companyId={company.id} />
 
       <SimpleList
         title="Locaties"
@@ -185,6 +169,46 @@ function Team({ companyId, myId }) {
         <button className="btn-primary">Uitnodigen</button>
         {error && <p className="w-full text-sm text-bad">{error}</p>}
       </form>
+    </section>
+  )
+}
+
+function Labs({ companyId }) {
+  const [labs, setLabs] = useState([])
+  const load = () => supabase.from('labs').select('*').order('name').then(({ data }) => setLabs(data ?? []))
+  useEffect(() => { load() }, [])
+
+  async function remove(id) {
+    if (!confirm('Dit lab verwijderen? Geregistreerde kalibraties blijven bewaard.')) return
+    await supabase.from('labs').delete().eq('id', id)
+    load()
+  }
+
+  return (
+    <section className="panel">
+      <div className="border-b border-rule px-5 py-4">
+        <h2 className="text-lg font-bold">Kalibratielabs</h2>
+        <p className="text-sm text-slate">De labs waar je meetmiddelen naartoe stuurt. Kies uit de lijst met fabrikanten en onafhankelijke labs, of vul zelf een lab in.</p>
+      </div>
+      {labs.length > 0 && (
+        <ul className="divide-y divide-rule">
+          {labs.map((l) => (
+            <li key={l.id} className="flex items-center gap-3 px-5 py-2.5">
+              <span className="min-w-0 flex-1">
+                <span className="font-medium">{l.name}</span>
+                <span className="block text-sm text-slate">
+                  {[l.notes, l.contact_person, l.email, l.phone].filter(Boolean).join(' · ')}
+                  {l.website && <> · <a href={l.website} target="_blank" rel="noreferrer" className="text-machine underline">website</a></>}
+                </span>
+              </span>
+              <button onClick={() => remove(l.id)} className="text-sm text-bad hover:underline">Verwijderen</button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="border-t border-rule bg-steel/40 px-5 py-4">
+        <LabPicker companyId={companyId} existing={labs} onAdded={load} />
+      </div>
     </section>
   )
 }

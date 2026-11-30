@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fetchInstruments, fetchLabs, safeFileName } from '../lib/data'
 import Icon from '../components/Icon'
+import LabPicker from '../components/LabPicker'
 
 // Haalt de code van het meetmiddel uit het begin van de bestandsnaam, bijv. "D01_schuifmaat.jpg" -> "D01"
 function matchInstrument(fileName, instruments) {
@@ -33,7 +34,6 @@ export default function BulkFiles() {
   const [photos, setPhotos] = useState([])
   const [certs, setCerts] = useState([])
   const [defaultLab, setDefaultLab] = useState('')
-  const [newLab, setNewLab] = useState('')
   const [lock, setLock] = useState(true)
   const [busy, setBusy] = useState(false)
   const [report, setReport] = useState(null)
@@ -58,18 +58,6 @@ export default function BulkFiles() {
   }
   const setPhoto = (n, k, v) => setPhotos(photos.map((p, i) => (i === n ? { ...p, [k]: v } : p)))
   const setCert = (n, k, v) => setCerts(certs.map((c, i) => (i === n ? { ...c, [k]: v } : c)))
-
-  async function addLab(e) {
-    e.preventDefault()
-    if (!newLab.trim()) return
-    const { data } = await supabase.from('labs').insert({ company_id: company.id, name: newLab.trim() }).select().single()
-    if (data) {
-      setLabs([...labs, data].sort((a, b) => a.name.localeCompare(b.name)))
-      setDefaultLab(data.id)
-      setCerts(certs.map((c) => (c.lab_id ? c : { ...c, lab_id: data.id })))
-      setNewLab('')
-    }
-  }
 
   async function run() {
     setBusy(true)
@@ -177,13 +165,13 @@ export default function BulkFiles() {
                 {labs.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
               </select>
             </div>
-            <form onSubmit={addLab} className="flex items-end gap-2">
-              <div>
-                <label className="label" htmlFor="newlab">Nieuw lab</label>
-                <input id="newlab" className="field py-1.5 text-sm" value={newLab} onChange={(e) => setNewLab(e.target.value)} />
-              </div>
-              <button className="btn-ghost py-1.5 text-sm">Toevoegen</button>
-            </form>
+            <div className="w-full">
+              <LabPicker compact companyId={company.id} existing={labs} onAdded={(data) => {
+                setLabs([...labs, data].sort((a, b) => a.name.localeCompare(b.name)))
+                setDefaultLab(data.id)
+                setCerts(certs.map((c) => ({ ...c, lab_id: data.id })))
+              }} />
+            </div>
           </div>
           <table className="w-full min-w-[860px] text-left text-sm">
             <thead className="text-slate">
