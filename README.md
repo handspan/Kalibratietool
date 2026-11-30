@@ -1,4 +1,4 @@
-# Kalibratietool
+# OKgauge
 
 Webapp voor het beheer van meetmiddelen en kalibraties. Elk meetmiddel krijgt een QR- of Data Matrix-sticker; scannen laat direct zien of het nog gebruikt mag worden.
 
@@ -31,4 +31,4 @@ De Supabase-gegevens staan in `.env` (de publishable key mag openbaar zijn; de b
 
 ## Database
 
-Het schema staat als migraties in het Supabase-project *Kalibratietool* (Database → Migrations): `init_schema`, `log_tweaks`, `invites` en `grants_authenticated`.
+Het schema staat als migraties in het Supabase-project *OKgauge* (Database → Migrations): `init_schema`, `log_tweaks`, `invites` en `grants_authenticated`.
