@@ -38,37 +38,27 @@
     <p class="note">Gratis tot 25 meetmiddelen. Geen creditcard nodig.</p>
   </div>
   <div class="phone-wrap">
-  <div class="phone" aria-live="polite">
-    <div class="bar"><span>09:41</span><span>OKgauge</span></div>
-    <div class="screen">
-      <div class="status" id="demoStatus" style="background: var(--ok)">
-        <div class="big condensed" id="demoBig">Mag gebruikt worden</div>
-        <div class="why" id="demoWhy">Volgende kalibratie over 268 dagen.</div>
-      </div>
-      <div class="status-foot" id="demoFoot" style="background: color-mix(in srgb, var(--ok) 78%, #000)">
-        <div><b id="demoName">Portaal-CMM</b><br><small id="demoBrand">ZEISS CONTURA</small></div>
-        <div class="code condensed" id="demoCode">D13</div>
-      </div>
-      <div class="rows">
-        <div><span>Laatste kalibratie</span><b class="tabular" id="demoLast">25 aug 2026</b></div>
-        <div><span>Volgende kalibratie</span><b class="tabular" id="demoNext">25 aug 2027</b></div>
-        <div><span>Kalibratielab</span><b id="demoLab">ZEISS</b></div>
-      </div>
+  <div class="device" aria-live="polite">
+    <span class="btn-side power" aria-hidden="true"></span><span class="btn-side vol1" aria-hidden="true"></span><span class="btn-side vol2" aria-hidden="true"></span>
+    <div class="device-screen">
+      <div class="sysbar" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="sys-icons">▮▮▮ ◔</span></div>
+      <img id="demoShot" src="img/phone-scan-groen.jpg" alt="Scan van D13, portaal-CMM: mag gebruikt worden" width="600" height="1298">
+      <span class="glare" aria-hidden="true"></span>
     </div>
   </div>
   <div class="demo-pick" role="group" aria-label="Kies een voorbeeldscan">
-    <button type="button" data-i="0" aria-pressed="true">Scan D13</button>
-    <button type="button" data-i="1" aria-pressed="false">Scan D03</button>
-    <button type="button" data-i="2" aria-pressed="false">Scan D04</button>
+    <button type="button" data-shot="phone-scan-groen.jpg" data-alt="Scan van D13, portaal-CMM: mag gebruikt worden" aria-pressed="true">Groen</button>
+    <button type="button" data-shot="phone-scan-oranje.jpg" data-alt="Scan van D03, schuifmaat: verloopt binnenkort" aria-pressed="false">Oranje</button>
+    <button type="button" data-shot="phone-scan-rood.jpg" data-alt="Scan van D04, schuifmaat: niet gebruiken" aria-pressed="false">Rood</button>
   </div>
-  <p class="demo-caption">Voorbeelden uit de demo. Klik om een andere scan te zien.</p>
+  <p class="demo-caption">Echte schermen uit de app. Klik om een andere scan te zien.</p>
 </div>
 </div></header>
 
 <section class="block"><div class="wrap">
   <div class="head narrow"><span class="kicker">In drie stappen</span><h2>Van Excel-lijst naar een werkvloer die zelf ziet wat mag</h2></div>
   <ol class="trio">
-    <li><h3>Sticker</h3><p>Importeer je bestaande lijst en print voor elk meetmiddel een label met een QR-code.</p></li>
+    <li><h3>Sticker</h3><p>Importeer je bestaande lijst en print voor elk meetmiddel een label met een QR-code. Printer en labels bestel je bij ons in één startpakket.</p></li>
     <li><h3>Scan</h3><p>Op de werkvloer scant iedereen met zijn telefoon. Groen, oranje of rood, in twee tellen.</p></li>
     <li><h3>Audit</h3><p>Kalibraties en certificaten staan per meetmiddel vast. Het auditoverzicht maak je met één klik.</p></li>
   </ol>
@@ -102,6 +92,7 @@
   <div class="plan"><h3>Pro</h3><div class="price tabular">€ 99 <small>per maand</small></div><div class="limit">Onbeperkt meetmiddelen en gebruikers</div>
     <ul><li>Alle functies</li><li>Onbeperkt collega's</li><li>Support per e-mail en telefoon</li></ul><a class="btn btn-line-dark" href="https://kalibratietool.netlify.app" target="_blank" rel="noopener">Start met Pro</a></div>
 </div>
+  <p class="addon">Labels nodig? Het <a href="labels.html#startpakket">startpakket met printer en tape</a> kost eenmalig € 149.</p>
   <p><a class="more" href="prijzen.html">Pakketten vergelijken</a></p>
 </div></section>
 

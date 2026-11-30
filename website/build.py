@@ -77,30 +77,20 @@ CTA = f'''<section class="cta-band"><div class="wrap">
 </div></section>'''
 
 PHONE = '''<div class="phone-wrap">
-  <div class="phone" aria-live="polite">
-    <div class="bar"><span>09:41</span><span>OKgauge</span></div>
-    <div class="screen">
-      <div class="status" id="demoStatus" style="background: var(--ok)">
-        <div class="big condensed" id="demoBig">Mag gebruikt worden</div>
-        <div class="why" id="demoWhy">Volgende kalibratie over 268 dagen.</div>
-      </div>
-      <div class="status-foot" id="demoFoot" style="background: color-mix(in srgb, var(--ok) 78%, #000)">
-        <div><b id="demoName">Portaal-CMM</b><br><small id="demoBrand">ZEISS CONTURA</small></div>
-        <div class="code condensed" id="demoCode">D13</div>
-      </div>
-      <div class="rows">
-        <div><span>Laatste kalibratie</span><b class="tabular" id="demoLast">25 aug 2026</b></div>
-        <div><span>Volgende kalibratie</span><b class="tabular" id="demoNext">25 aug 2027</b></div>
-        <div><span>Kalibratielab</span><b id="demoLab">ZEISS</b></div>
-      </div>
+  <div class="device" aria-live="polite">
+    <span class="btn-side power" aria-hidden="true"></span><span class="btn-side vol1" aria-hidden="true"></span><span class="btn-side vol2" aria-hidden="true"></span>
+    <div class="device-screen">
+      <div class="sysbar" aria-hidden="true"><span>9:41</span><span class="island"></span><span class="sys-icons">▮▮▮ ◔</span></div>
+      <img id="demoShot" src="img/phone-scan-groen.jpg" alt="Scan van D13, portaal-CMM: mag gebruikt worden" width="600" height="1298">
+      <span class="glare" aria-hidden="true"></span>
     </div>
   </div>
   <div class="demo-pick" role="group" aria-label="Kies een voorbeeldscan">
-    <button type="button" data-i="0" aria-pressed="true">Scan D13</button>
-    <button type="button" data-i="1" aria-pressed="false">Scan D03</button>
-    <button type="button" data-i="2" aria-pressed="false">Scan D04</button>
+    <button type="button" data-shot="phone-scan-groen.jpg" data-alt="Scan van D13, portaal-CMM: mag gebruikt worden" aria-pressed="true">Groen</button>
+    <button type="button" data-shot="phone-scan-oranje.jpg" data-alt="Scan van D03, schuifmaat: verloopt binnenkort" aria-pressed="false">Oranje</button>
+    <button type="button" data-shot="phone-scan-rood.jpg" data-alt="Scan van D04, schuifmaat: niet gebruiken" aria-pressed="false">Rood</button>
   </div>
-  <p class="demo-caption">Voorbeelden uit de demo. Klik om een andere scan te zien.</p>
+  <p class="demo-caption">Echte schermen uit de app. Klik om een andere scan te zien.</p>
 </div>'''
 
 PLANS = f'''<div class="plans">
@@ -110,6 +100,26 @@ PLANS = f'''<div class="plans">
     <ul><li>Alle functies</li><li>Collega's als medewerker of beheerder</li><li>Support per e-mail</li></ul><a class="btn btn-primary" href="{APP}" target="_blank" rel="noopener">Start met Basis</a></div>
   <div class="plan"><h3>Pro</h3><div class="price tabular">€ 99 <small>per maand</small></div><div class="limit">Onbeperkt meetmiddelen en gebruikers</div>
     <ul><li>Alle functies</li><li>Onbeperkt collega's</li><li>Support per e-mail en telefoon</li></ul><a class="btn btn-line-dark" href="{APP}" target="_blank" rel="noopener">Start met Pro</a></div>
+</div>'''
+
+STARTER = '''<div class="starter">
+  <div class="starter-text">
+    <span class="kicker">Startpakket labels</span>
+    <h2>Alles om direct te beginnen</h2>
+    <p class="lead">Een labelprinter en gelamineerde tape die bestand is tegen de werkplaats. Getest met OKgauge: aansluiten, labels kiezen in de app en printen.</p>
+    <ul class="list">
+      <li>Brother P-touch CUBE Plus PT-P710BT labelprinter, oplaadbaar, met USB-kabel</li>
+      <li>2 rollen Brother TZe-231, 12 mm zwart op wit, voor schuifmaten en micrometers</li>
+      <li>1 rol Brother TZe-251, 24 mm zwart op wit, voor CMM's, meetarmen en kasten</li>
+      <li>Hulp bij het instellen van de printer</li>
+    </ul>
+  </div>
+  <div class="starter-buy">
+    <div class="price tabular">€ 149</div>
+    <p class="muted">eenmalig, exclusief btw</p>
+    <a class="btn btn-primary" href="contact.html?onderwerp=startpakket">Startpakket bestellen</a>
+    <p class="muted small-note">Losse rollen tape bestel je ook bij ons.</p>
+  </div>
 </div>'''
 
 # ---------------- Home ----------------
@@ -128,7 +138,7 @@ page('index.html', 'OKgauge – kalibratiebeheer met één scan',
 <section class="block"><div class="wrap">
   <div class="head narrow"><span class="kicker">In drie stappen</span><h2>Van Excel-lijst naar een werkvloer die zelf ziet wat mag</h2></div>
   <ol class="trio">
-    <li><h3>Sticker</h3><p>Importeer je bestaande lijst en print voor elk meetmiddel een label met een QR-code.</p></li>
+    <li><h3>Sticker</h3><p>Importeer je bestaande lijst en print voor elk meetmiddel een label met een QR-code. Printer en labels bestel je bij ons in één startpakket.</p></li>
     <li><h3>Scan</h3><p>Op de werkvloer scant iedereen met zijn telefoon. Groen, oranje of rood, in twee tellen.</p></li>
     <li><h3>Audit</h3><p>Kalibraties en certificaten staan per meetmiddel vast. Het auditoverzicht maak je met één klik.</p></li>
   </ol>
@@ -155,6 +165,7 @@ page('index.html', 'OKgauge – kalibratiebeheer met één scan',
 <section class="block alt"><div class="wrap">
   <div class="head narrow"><span class="kicker">Prijzen</span><h2>Gratis beginnen, opschalen tot € 99 per maand</h2><p class="lead">Alle functies in elk abonnement. Maandelijks opzegbaar.</p></div>
   {PLANS}
+  <p class="addon">Labels nodig? Het <a href="labels.html#startpakket">startpakket met printer en tape</a> kost eenmalig € 149.</p>
   <p><a class="more" href="prijzen.html">Pakketten vergelijken</a></p>
 </div></section>
 
@@ -174,8 +185,8 @@ page('index.html', 'OKgauge – kalibratiebeheer met één scan',
 STEPS = [
     ('Importeer je bestaande lijst', 'Upload je Excel-bestand. OKgauge herkent zelf de kolommen, zoals naam, serienummer, fabrikant, meetbereik en laatste kalibratie. Je controleert de koppeling en ziet een voorbeeld van de eerste rijen. Elk meetmiddel krijgt automatisch een korte code, of je gebruikt je eigen codes.',
      shot('importeren.jpg', 'Excel importeren met automatisch gekoppelde kolommen'), ['Kolommen worden automatisch herkend', 'Locaties worden automatisch aangemaakt', "Foto's en certificaten koppel je daarna in bulk"]),
-    ('Print de labels en plak ze op', 'Selecteer de meetmiddelen en kies QR-code of de kleinere Data Matrix-code, in een formaat dat past op tape van 12, 18 of 24 mm. Print op een labelprinter met gelamineerde tape, of om te beginnen op een A4-vel met stickers.',
-     shot('labels.jpg', 'Labels printen voor geselecteerde meetmiddelen'), ['QR-code of Data Matrix', 'De code bevat alleen het korte ID, daardoor goed scanbaar', 'Zie ook <a href="labels.html">labels en printers</a>']),
+    ('Print de labels en plak ze op', 'Selecteer de meetmiddelen en kies QR-code of de kleinere Data Matrix-code, in een formaat dat past op tape van 12, 18 of 24 mm. Print op een labelprinter met gelamineerde tape. Die bestel je bij ons in het startpakket, of je print om te beginnen op een A4-vel met stickers.',
+     shot('labels.jpg', 'Labels printen voor geselecteerde meetmiddelen'), ['QR-code of Data Matrix', 'De code bevat alleen het korte ID, daardoor goed scanbaar', 'Printer en tape bestel je bij ons in het <a href="labels.html#startpakket">startpakket van € 149</a>']),
     ('Scan op de werkvloer', 'Iedereen scant met de camera van zijn telefoon. Het scherm toont meteen of het meetmiddel gebruikt mag worden, met de reden erbij. Vanaf hetzelfde scherm leen je een meetmiddel uit, breng je het terug of keur je het af.',
      '<div class="phones">' + shot('scan-groen.jpg', 'Scan: mag gebruikt worden', 'shot phone-shot') + shot('scan-oranje.jpg', 'Scan: verloopt binnenkort', 'shot phone-shot') + shot('scan-rood.jpg', 'Scan: niet gebruiken', 'shot phone-shot') + '</div>',
      ['Groen: mag gebruikt worden', 'Oranje: verloopt binnenkort, mag nog gebruikt worden', 'Rood: verlopen of afgekeurd, niet gebruiken']),
@@ -239,7 +250,7 @@ page('functies.html', 'Functies – OKgauge', 'Alle functies van OKgauge: scanne
 
 # ---------------- Labels ----------------
 page('labels.html', 'Labels en printers – OKgauge', 'Welke labels, codes en printers je nodig hebt om meetmiddelen te markeren met OKgauge.',
-     head('Labels en printers', 'Een sticker die tegen de werkplaats kan', 'Je print de labels zelf, direct vanuit OKgauge. Dit heb je nodig.') + f'''
+     head('Labels en printers', 'Een sticker die tegen de werkplaats kan', 'Je print de labels zelf, direct vanuit OKgauge. Printer en tape bestel je bij ons in één startpakket.') + f'''
 <section class="block"><div class="wrap split">
   <div>
     <div class="head"><h2>De code</h2><p class="lead">De code op het label bevat alleen het korte ID van het meetmiddel, bijvoorbeeld D01. Daardoor blijft hij grof genoeg om ook op 12 mm goed te scannen. Alle andere gegevens staan veilig in OKgauge.</p></div>
@@ -258,19 +269,19 @@ page('labels.html', 'Labels en printers – OKgauge', 'Welke labels, codes en pr
   <div class="head" style="margin:0"><h2>Printen vanuit OKgauge</h2><p class="lead">Selecteer in de lijst de meetmiddelen waarvoor je labels wilt, kies code en formaat, en print.</p></div>
   {shot('labels.jpg', 'Labels printen in OKgauge')}
 </div></section>
-<section class="block"><div class="wrap">
-  <div class="head narrow"><h2>Aanbevolen printer en tape</h2><p class="lead">Elke printer die vanaf de pc kan printen werkt. Dit is wat we aanraden om mee te beginnen.</p></div>
+<section class="block" id="startpakket"><div class="wrap">{STARTER}</div></section>
+<section class="block alt"><div class="wrap">
+  <div class="head narrow"><h2>Tape bijbestellen</h2><p class="lead">Losse rollen gelamineerde tape bestel je bij ons. Een rol is 8 meter lang.</p></div>
   <div class="table-wrap"><table class="spec wide">
-    <tr><th>Printer</th><th>Waarom</th><th>Prijsindicatie</th></tr>
-    <tr><td><b>Brother P-touch CUBE Plus PT-P710BT</b></td><td>Compact, tape tot 24 mm, print vanaf pc en telefoon</td><td class="tabular">ca. € 95</td></tr>
-    <tr><td><b>Brother PT-E560BT</b></td><td>Industriële handprinter met koffer, voor printen op de werkvloer</td><td>op aanvraag bij de leverancier</td></tr>
-    <tr><th>Tape</th><th></th><th></th></tr>
-    <tr><td><b>Brother TZe-231</b></td><td>12 mm, zwart op wit, gelamineerd. Voor kleine meetmiddelen</td><td></td></tr>
-    <tr><td><b>Brother TZe-251</b></td><td>24 mm, zwart op wit, gelamineerd. Voor grote meetmiddelen</td><td></td></tr>
+    <tr><th>Tape</th><th>Breedte</th><th>Geschikt voor</th></tr>
+    <tr><td><b>Brother TZe-231</b></td><td>12 mm, zwart op wit</td><td>Schuifmaten, micrometers, meetklokken</td></tr>
+    <tr><td><b>Brother TZe-241</b></td><td>18 mm, zwart op wit</td><td>Hoogtemeters, momentsleutels, sensoren</td></tr>
+    <tr><td><b>Brother TZe-251</b></td><td>24 mm, zwart op wit</td><td>CMM's, meetarmen, opbergkasten</td></tr>
   </table></div>
-  <p class="small">Prijzen zijn een indicatie, gecontroleerd in november 2026. OKgauge verkoopt zelf geen printers.</p>
+  <p><a class="btn btn-line-dark" href="contact.html?onderwerp=tape" style="margin-top:1.25rem">Tape bestellen</a></p>
+  <p class="small">Heb je al een labelprinter die vanaf de pc print? Dan werkt die ook met OKgauge.</p>
 </div></section>
-<section class="block alt"><div class="wrap narrow">
+<section class="block"><div class="wrap narrow">
   <div class="head"><h2>Tips voor het plakken</h2></div>
   <ul class="list">
     <li>Maak het oppervlak vet- en stofvrij met alcohol voordat je plakt.</li>
@@ -293,6 +304,7 @@ rows = ''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td><td>{d}</td
 page('prijzen.html', 'Prijzen – OKgauge', 'Gratis tot 25 meetmiddelen. Basis € 49 en Pro € 99 per maand. Alle functies in elk abonnement, maandelijks opzegbaar.',
      head('Prijzen', 'Eenvoudige prijzen, maandelijks opzegbaar', 'Alle functies in elk abonnement. Je betaalt alleen voor het aantal meetmiddelen en gebruikers. Prijzen zijn exclusief btw.') + f'''
 <section class="block"><div class="wrap">{PLANS}</div></section>
+<section class="block alt" id="startpakket"><div class="wrap">{STARTER}</div></section>
 <section class="block alt"><div class="wrap">
   <div class="head narrow"><h2>Pakketten vergelijken</h2></div>
   <div class="table-wrap"><table class="compare">
@@ -365,7 +377,7 @@ FAQ = {
         ('Werkt het op elke telefoon?', 'Ja. OKgauge werkt in de browser van elke moderne telefoon, tablet en computer. Je kunt het op je beginscherm zetten als een app. Er is niets te installeren.'),
         ('Hoe krijg ik mijn bestaande gegevens erin?', 'Met de Excel-import. De app herkent de kolommen zelf. Foto\'s en certificaten koppel je in bulk door de bestandsnaam met de code van het meetmiddel te laten beginnen.'),
         ('Wat kan een medewerker en wat een beheerder?', 'Een medewerker scant, leent uit en keurt af. Een beheerder kan daarnaast meetmiddelen toevoegen, kalibraties registreren, rapporten maken en collega\'s uitnodigen.'),
-        ('Wat heb ik nodig voor de labels?', 'Een labelprinter met gelamineerde tape, zoals de Brother P-touch PT-P710BT. Om te beginnen kun je ook op een A4-vel met stickers printen.'),
+        ('Wat heb ik nodig voor de labels?', 'Een labelprinter met gelamineerde tape. Die bestel je bij ons in het <a href="labels.html#startpakket">startpakket van € 149</a>: een Brother P-touch PT-P710BT en drie rollen tape. Om te beginnen kun je ook op een A4-vel met stickers printen.'),
     ],
     'Gegevens en veiligheid': [
         ('Zijn mijn gegevens veilig?', 'Elk bedrijf ziet alleen zijn eigen meetmiddelen, certificaten en foto\'s. De gegevens staan in een database binnen de Europese Unie. Certificaten zijn alleen te openen met een tijdelijke, persoonlijke link.'),
@@ -375,6 +387,7 @@ FAQ = {
     'Prijzen': [
         ('Wat kost OKgauge?', 'Gratis tot 25 meetmiddelen. Basis kost € 49 en Pro € 99 per maand, exclusief btw. Zie <a href="prijzen.html">prijzen</a>.'),
         ('Kan ik opzeggen?', 'Ja, maandelijks.'),
+        ('Wat kost het startpakket voor labels?', 'Eenmalig € 149 exclusief btw, voor een Brother P-touch PT-P710BT, twee rollen 12 mm tape en een rol 24 mm tape. Losse rollen bestel je ook bij ons.'),
     ],
 }
 fq = ''
@@ -401,8 +414,9 @@ page('contact.html', 'Contact – OKgauge', 'Vraag een demo aan of stel je vraag
     </div>
     <div class="two">
       <label for="fCount">Aantal meetmiddelen<input id="fCount" name="aantal" type="number" min="0" inputmode="numeric"></label>
-      <label for="fWhat">Waarvoor<select id="fWhat" name="onderwerp"><option>Demo aanvragen</option><option>Vraag over de app</option><option>Vraag over prijzen</option><option>Anders</option></select></label>
+      <label for="fWhat">Waarvoor<select id="fWhat" name="onderwerp"><option value="Demo aanvragen">Demo aanvragen</option><option value="Startpakket bestellen" data-key="startpakket">Startpakket bestellen (€ 149)</option><option value="Tape bestellen" data-key="tape">Tape bijbestellen</option><option>Vraag over de app</option><option>Vraag over prijzen</option><option>Anders</option></select></label>
     </div>
+    <label for="fAddress" id="fAddressWrap" hidden>Afleveradres<textarea id="fAddress" name="afleveradres" rows="3"></textarea></label>
     <label for="fMsg">Bericht<textarea id="fMsg" name="bericht" rows="5"></textarea></label>
     <div><button class="btn btn-primary" type="submit">Aanvraag versturen</button></div>
     <p id="fError" class="error" hidden>Vul je naam en een geldig e-mailadres in.</p>

@@ -10,21 +10,15 @@ if (menuBtn) {
 
 const $ = (id) => document.getElementById(id)
 
-// Telefoon-demo op de homepage
-const demos = [
-  { color: 'var(--ok)', big: 'Mag gebruikt worden', why: 'Volgende kalibratie over 268 dagen.', name: 'Portaal-CMM', brand: 'ZEISS CONTURA', code: 'D13', last: '25 aug 2026', next: '25 aug 2027', lab: 'ZEISS' },
-  { color: 'var(--warn)', big: 'Mag nog gebruikt worden', why: 'Kalibratie verloopt over 18 dagen.', name: 'Digitale schuifmaat 150 mm', brand: 'Mitutoyo', code: 'D03', last: '18 dec 2025', next: '18 dec 2026', lab: 'Mitutoyo' },
-  { color: 'var(--bad)', big: 'Niet gebruiken', why: 'Kalibratie is 59 dagen verlopen.', name: 'Analoge schuifmaat 150 mm', brand: 'Mitutoyo', code: 'D04', last: '2 okt 2025', next: '2 okt 2026', lab: 'Mitutoyo' },
-]
+// Telefoon-demo op de homepage: wisselt tussen echte schermafbeeldingen
 document.querySelectorAll('.demo-pick button').forEach((b) => b.addEventListener('click', () => {
-  const d = demos[+b.dataset.i]
-  $('demoStatus').style.background = d.color
-  $('demoFoot').style.background = `color-mix(in srgb, ${d.color} 78%, #000)`
-  $('demoBig').textContent = d.big; $('demoWhy').textContent = d.why
-  $('demoName').textContent = d.name; $('demoBrand').textContent = d.brand; $('demoCode').textContent = d.code
-  $('demoLast').textContent = d.last; $('demoNext').textContent = d.next; $('demoLab').textContent = d.lab
+  const img = $('demoShot')
+  img.src = 'img/' + b.dataset.shot
+  img.alt = b.dataset.alt
   document.querySelectorAll('.demo-pick button').forEach((x) => x.setAttribute('aria-pressed', x === b))
 }))
+// Schermen alvast laden zodat wisselen direct gaat
+document.querySelectorAll('.demo-pick button').forEach((b) => { const i = new Image(); i.src = 'img/' + b.dataset.shot })
 
 // Rekenhulp op de prijzenpagina
 if ($('calc')) {
@@ -39,6 +33,15 @@ if ($('calc')) {
   ;['cHours', 'cRate', 'cAudit'].forEach((id) => $(id).addEventListener('input', calc))
   $('calc').addEventListener('submit', (e) => e.preventDefault())
   calc()
+}
+
+// Contactformulier: onderwerp vooraf kiezen via ?onderwerp=startpakket of ?onderwerp=tape
+if ($('fWhat')) {
+  const key = new URLSearchParams(location.search).get('onderwerp')
+  const opt = key && [...$('fWhat').options].find((o) => o.dataset.key === key)
+  if (opt) $('fWhat').value = opt.value
+  const toggleAddress = () => { $('fAddressWrap').hidden = !/bestellen/i.test($('fWhat').value) }
+  $('fWhat').addEventListener('change', toggleAddress); toggleAddress()
 }
 
 // Contactformulier: verstuurd via Netlify Forms; zonder Netlify blijft het formulier staan met het e-mailadres ernaast

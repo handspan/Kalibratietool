@@ -44,8 +44,9 @@
     </div>
     <div class="two">
       <label for="fCount">Aantal meetmiddelen<input id="fCount" name="aantal" type="number" min="0" inputmode="numeric"></label>
-      <label for="fWhat">Waarvoor<select id="fWhat" name="onderwerp"><option>Demo aanvragen</option><option>Vraag over de app</option><option>Vraag over prijzen</option><option>Anders</option></select></label>
+      <label for="fWhat">Waarvoor<select id="fWhat" name="onderwerp"><option value="Demo aanvragen">Demo aanvragen</option><option value="Startpakket bestellen" data-key="startpakket">Startpakket bestellen (€ 149)</option><option value="Tape bestellen" data-key="tape">Tape bijbestellen</option><option>Vraag over de app</option><option>Vraag over prijzen</option><option>Anders</option></select></label>
     </div>
+    <label for="fAddress" id="fAddressWrap" hidden>Afleveradres<textarea id="fAddress" name="afleveradres" rows="3"></textarea></label>
     <label for="fMsg">Bericht<textarea id="fMsg" name="bericht" rows="5"></textarea></label>
     <div><button class="btn btn-primary" type="submit">Aanvraag versturen</button></div>
     <p id="fError" class="error" hidden>Vul je naam en een geldig e-mailadres in.</p>
