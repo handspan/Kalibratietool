@@ -29,11 +29,11 @@ export default function Login() {
       <section className="flex flex-col justify-between bg-graphite p-8 text-white md:p-14">
         <div className="flex items-center gap-3">
           <img src="/favicon.svg" alt="" className="h-9 w-9" />
-          <span className="text-lg font-bold">Kalibratietool</span>
+          <span className="border-b-[3px] border-signal pb-0.5 text-lg font-bold">Kalibratietool</span>
         </div>
         <div className="my-12 max-w-md">
           <h1 className="condensed text-5xl font-extrabold leading-[0.95] md:text-7xl">
-            Scan.<br />Groen?<br />Meten.
+            Scan.<br />Groen?<br /><span className="bg-signal px-2 text-graphite">Meten.</span>
           </h1>
           <p className="mt-6 text-lg text-white/75">
             Elk meetmiddel een sticker. Iedereen op de vloer ziet in twee tellen of het nog gebruikt mag worden, en de audit staat met één klik klaar.

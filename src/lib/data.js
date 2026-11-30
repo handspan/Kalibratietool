@@ -42,3 +42,12 @@ export async function signedUrl(bucket, path) {
 export function safeFileName(name) {
   return name.normalize('NFKD').replace(/[^\w.-]+/g, '_').slice(-80)
 }
+
+// Tijdelijke links voor de foto's van een lijst meetmiddelen in één keer ophalen
+export async function signedThumbs(items) {
+  const paths = items.map((i) => i.photo_path).filter(Boolean)
+  if (!paths.length) return {}
+  const { data } = await supabase.storage.from('photos').createSignedUrls(paths, 60 * 60)
+  const byPath = Object.fromEntries((data ?? []).filter((d) => d.signedUrl).map((d) => [d.path, d.signedUrl]))
+  return Object.fromEntries(items.filter((i) => byPath[i.photo_path]).map((i) => [i.id, byPath[i.photo_path]]))
+}

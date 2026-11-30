@@ -35,7 +35,7 @@ export default function Layout() {
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-md px-3 py-2.5 text-[15px] ${isActive ? 'bg-white/12 font-semibold text-white' : 'text-white/70 hover:bg-white/6 hover:text-white'}`}>
+                `flex items-center gap-3 rounded-md border-l-[3px] px-3 py-2.5 text-[15px] ${isActive ? 'border-signal bg-white/10 font-semibold text-white' : 'border-transparent text-white/70 hover:bg-white/6 hover:text-white'}`}>
               <Icon name={n.icon} />
               {n.label}
             </NavLink>
@@ -50,7 +50,7 @@ export default function Layout() {
       </aside>
 
       {/* Kopbalk op mobiel */}
-      <header className="no-print flex items-center justify-between bg-graphite px-4 py-3 text-white md:hidden">
+      <header className="no-print flex items-center justify-between border-b-[3px] border-signal bg-graphite px-4 py-3 text-white md:hidden">
         <Link to="/" className="flex items-center gap-2">
           <img src="/favicon.svg" alt="" className="h-7 w-7" />
           <span className="font-bold">{company?.name || 'Kalibratietool'}</span>
@@ -79,7 +79,7 @@ export default function Layout() {
             ) : (
               <NavLink key={n.to} to={n.to} end={n.end}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-1 px-2 py-2.5 text-[11px] ${isActive ? 'font-semibold text-machine' : 'text-slate'}`}>
+                  `flex flex-col items-center gap-1 border-t-[3px] px-2 pb-2.5 pt-2 text-[11px] ${isActive ? 'border-signal font-semibold text-graphite' : 'border-transparent text-slate'}`}>
                 <Icon name={n.icon} size={22} />
                 {n.label}
               </NavLink>
