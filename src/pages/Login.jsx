@@ -27,9 +27,8 @@ export default function Login() {
   return (
     <div className="grid min-h-screen md:grid-cols-[1.1fr_1fr]">
       <section className="flex flex-col justify-between bg-graphite p-8 text-white md:p-14">
-        <div className="flex items-center gap-3">
-          <img src="/favicon.svg" alt="" className="h-9 w-9" />
-          <span className="border-b-[3px] border-signal pb-0.5 text-lg font-bold">OKgauge</span>
+        <div>
+          <img src="/logo-op-donker.svg" alt="OKgauge" className="h-12 w-auto" />
         </div>
         <div className="my-12 max-w-md">
           <h1 className="condensed text-5xl font-extrabold leading-[0.95] md:text-7xl">

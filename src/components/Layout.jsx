@@ -24,12 +24,9 @@ export default function Layout() {
     <div className="min-h-screen md:flex">
       {/* Zijbalk op desktop */}
       <aside className="no-print hidden w-60 shrink-0 flex-col bg-graphite text-white md:flex">
-        <Link to="/" className="flex items-center gap-3 px-5 py-5">
-          <img src="/favicon.svg" alt="" className="h-8 w-8" />
-          <div className="leading-tight">
-            <div className="font-bold">OKgauge</div>
-            <div className="truncate text-xs text-white/60">{company?.name}</div>
-          </div>
+        <Link to="/" className="block px-5 pb-4 pt-5">
+          <img src="/logo-op-donker.svg" alt="OKgauge" className="h-9 w-auto" />
+          <div className="mt-1.5 truncate text-xs text-white/60">{company?.name}</div>
         </Link>
         <nav className="flex flex-1 flex-col gap-0.5 px-3">
           {nav.map((n) => (
@@ -52,7 +49,7 @@ export default function Layout() {
       {/* Kopbalk op mobiel */}
       <header className="no-print flex items-center justify-between border-b-[3px] border-signal bg-graphite px-4 py-3 text-white md:hidden">
         <Link to="/" className="flex items-center gap-2">
-          <img src="/favicon.svg" alt="" className="h-7 w-7" />
+          <img src="/favicon.svg" alt="OKgauge" className="h-7 w-7" />
           <span className="font-bold">{company?.name || 'OKgauge'}</span>
         </Link>
         <button onClick={signOut} aria-label="Uitloggen" className="p-1 text-white/70"><Icon name="logout" /></button>
