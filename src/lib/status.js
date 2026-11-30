@@ -5,6 +5,7 @@ export const CATEGORIES = [
   'Vaste maatvoering',
   '3D-metrologie',
   'Koppel',
+  'Sensoren',
   'Overig',
 ]
 
@@ -13,6 +14,7 @@ export const CATEGORY_EXAMPLES = {
   'Vaste maatvoering': 'Eindmaten, kalibers, ringkalibers, draadkalibers',
   '3D-metrologie': 'Meetarm, CMM, laserscanner, lasertracker',
   Koppel: 'Momentsleutel, koppelschroevendraaier',
+  Sensoren: 'Accelerometer, drukopnemer, microfoon, impacthamer, krachtopnemer',
   Overig: 'Ruwheidsmeter, hardheidsmeter, waterpas',
 }
 

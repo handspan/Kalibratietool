@@ -16,6 +16,7 @@ import Settings from './pages/Settings'
 const Scan = lazy(() => import('./pages/Scan'))
 const Labels = lazy(() => import('./pages/Labels'))
 const Import = lazy(() => import('./pages/Import'))
+const BulkFiles = lazy(() => import('./pages/BulkFiles'))
 
 function Gate() {
   const { session, profile, loading } = useAuth()
@@ -42,6 +43,7 @@ export default function App() {
             <Route path="meetmiddelen" element={<AdminOnly><Instruments /></AdminOnly>} />
             <Route path="meetmiddelen/nieuw" element={<AdminOnly><InstrumentForm /></AdminOnly>} />
             <Route path="meetmiddelen/importeren" element={<AdminOnly><Import /></AdminOnly>} />
+            <Route path="meetmiddelen/bestanden" element={<AdminOnly><BulkFiles /></AdminOnly>} />
             <Route path="meetmiddelen/:id/bewerken" element={<AdminOnly><InstrumentForm /></AdminOnly>} />
             <Route path="labels" element={<AdminOnly><Labels /></AdminOnly>} />
             <Route path="kalibraties" element={<AdminOnly><Calibrations /></AdminOnly>} />

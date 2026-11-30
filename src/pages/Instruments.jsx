@@ -44,6 +44,7 @@ export default function Instruments() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link to="/meetmiddelen/importeren" className="btn-ghost"><Icon name="upload" size={18} /> Importeren</Link>
+          <Link to="/meetmiddelen/bestanden" className="btn-ghost"><Icon name="file" size={18} /> Foto's en certificaten</Link>
           <Link to="/meetmiddelen/nieuw" className="btn-primary"><Icon name="plus" size={18} /> Toevoegen</Link>
         </div>
       </div>

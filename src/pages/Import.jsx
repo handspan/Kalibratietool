@@ -20,6 +20,8 @@ const FIELDS = [
   { key: 'responsible', label: 'Verantwoordelijke', hints: ['verantwoordelijke', 'eigenaar', 'beheerder', 'owner'] },
   { key: 'last_calibration', label: 'Laatste kalibratie', hints: ['laatste kalibratie', 'kalibratiedatum', 'gekalibreerd', 'datum', 'last'] },
   { key: 'interval_months', label: 'Termijn (maanden)', hints: ['termijn', 'interval', 'frequentie', 'maanden'] },
+  { key: 'warn_days', label: 'Waarschuwen (dagen vooraf)', hints: ['waarschuwen', 'waarschuwing', 'warn', 'dagen vooraf'] },
+  { key: 'notes', label: 'Opmerkingen', hints: ['opmerkingen', 'opmerking', 'notities', 'notes', 'toelichting'] },
 ]
 
 function norm(s) { return String(s ?? '').toLowerCase().trim() }
@@ -52,6 +54,7 @@ function toCategory(v) {
   if (!s) return CATEGORIES[0]
   if (/(cmm|meetarm|scanner|tracker|3d)/.test(s)) return '3D-metrologie'
   if (/(koppel|moment)/.test(s)) return 'Koppel'
+  if (/(sensor|acceleromet|druk|microfoon|microphone|hamer|hammer|kracht|trilling)/.test(s)) return 'Sensoren'
   if (/(eindmaat|kaliber|ring|draad)/.test(s)) return 'Vaste maatvoering'
   if (/(schuif|micro|meetklok|hoogte|voeler|hand)/.test(s)) return 'Handmeetmiddelen'
   return CATEGORIES.find((c) => norm(c) === s) ?? 'Overig'
@@ -98,6 +101,8 @@ export default function Import() {
       tolerance: get('tolerance') ? String(get('tolerance')) : null,
       responsible: get('responsible') ? String(get('responsible')) : null,
       interval_months: interval,
+      warn_days: parseInt(get('warn_days'), 10) || 30,
+      notes: get('notes') ? String(get('notes')) : null,
       last_calibration: last,
       next_due: last ? addMonths(last, interval) : null,
       _location: get('location') ? String(get('location')).trim() : null,
@@ -150,8 +155,11 @@ export default function Import() {
       {done !== null ? (
         <div className="panel p-6">
           <h2 className="text-xl font-bold">{done} meetmiddelen geïmporteerd</h2>
-          <p className="mt-1 text-slate">Elk meetmiddel heeft een code gekregen. Print nu de labels en plak ze op de instrumenten.</p>
-          <button onClick={() => navigate('/meetmiddelen')} className="btn-primary mt-4">Naar meetmiddelen</button>
+          <p className="mt-1 text-slate">Elk meetmiddel heeft een code. Koppel nu eventueel foto's en certificaten, of print de labels.</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button onClick={() => navigate('/meetmiddelen/bestanden')} className="btn-primary">Foto's en certificaten koppelen</button>
+            <button onClick={() => navigate('/meetmiddelen')} className="btn-ghost">Naar meetmiddelen</button>
+          </div>
         </div>
       ) : rows && (
         <>
