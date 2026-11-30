@@ -3,18 +3,20 @@
 @theme {
   --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
-  --color-steel: #EDEFEA;      /* achtergrond: licht staalgrijs */
+  /* Huisstijl "Laserblauw": fris, technisch en rustig. Statuskleuren zijn alleen voor status. */
+  --color-steel: #F3F6FA;      /* achtergrond: koel wit */
   --color-plate: #FFFFFF;      /* panelen */
-  --color-graphite: #24302C;   /* tekst en navigatie */
-  --color-slate: #5C6862;      /* secundaire tekst */
-  --color-rule: #CDD3CC;       /* lijnen */
-  --color-machine: #3D5A50;    /* primaire knoppen, machinegroen */
+  --color-graphite: #0F2235;   /* inkt: diep nachtblauw voor tekst en navigatie */
+  --color-slate: #5A6B7D;      /* secundaire tekst */
+  --color-rule: #D9E1EA;       /* lijnen */
+  --color-machine: #1F5BF0;    /* primair: laserblauw, voor knoppen en links */
+  --color-signal: #FFD23F;     /* accent: signaalgeel, spaarzaam op donker */
 
-  --color-ok: #1F8A4C;
-  --color-warn: #D98E04;
-  --color-bad: #C2362B;
-  --color-away: #2F6DB5;       /* bij het kalibratielab */
-  --color-off: #7A827E;        /* buiten gebruik */
+  --color-ok: #128A52;         /* groen: mag gebruikt worden */
+  --color-warn: #C27400;       /* oranje: verloopt binnenkort */
+  --color-bad: #D6382C;        /* rood: niet gebruiken */
+  --color-away: #7B5CF0;       /* violet: bij kalibratielab */
+  --color-off: #8B97A4;        /* grijs: buiten gebruik */
 }
 
 html, body, #root { min-height: 100%; }
@@ -32,20 +34,23 @@ body {
 
 :focus-visible { outline: 3px solid var(--color-machine); outline-offset: 2px; }
 
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:opacity-50;
+}
+@layer components {
 .field {
   @apply w-full rounded-md border border-rule bg-plate px-3 py-2.5 text-base text-graphite;
 }
 .field:focus { @apply border-machine outline-none ring-2 ring-machine/25; }
 .label { @apply mb-1 block text-sm font-medium text-slate; }
 
-@utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:opacity-50;
-}
 .btn-primary { @apply btn bg-machine text-white hover:bg-graphite; }
 .btn-ghost { @apply btn border border-rule bg-plate text-graphite hover:border-slate; }
 .btn-danger { @apply btn border border-bad/40 bg-plate text-bad hover:bg-bad hover:text-white; }
 
 .panel { @apply rounded-lg border border-rule bg-plate; }
+
+}
 
 @media print {
   .no-print { display: none !important; }

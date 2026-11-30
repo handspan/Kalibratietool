@@ -77,3 +77,30 @@ export function todayStr() {
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
   return d.toISOString().slice(0, 10)
 }
+
+// Merken van meetmiddelen: de fabrikanten uit de lijst met kalibratielabs (zonder onafhankelijke labs)
+export const BRANDS = [
+  { name: 'Mitutoyo', match: ['mitutoyo'] },
+  { name: 'ZEISS', match: ['zeiss'] },
+  { name: 'Hexagon', match: ['hexagon', 'leitz', 'brown & sharpe', 'dea'] },
+  { name: 'FARO', match: ['faro'] },
+  { name: 'Nikon', match: ['nikon'] },
+  { name: 'WENZEL', match: ['wenzel'] },
+  { name: 'PMT', match: ['pmt'] },
+  { name: 'Coord3', match: ['coord3'] },
+  { name: 'Creaform', match: ['creaform'] },
+  { name: 'Renishaw', match: ['renishaw'] },
+  { name: 'PCB Piezotronics', match: ['pcb'] },
+  { name: 'The Modal Shop', match: ['modal shop', 'modalshop'] },
+  { name: 'HBK (Hottinger Brüel & Kjær)', match: ['hbk', 'brüel', 'bruel', 'hottinger'] },
+  { name: 'Kistler', match: ['kistler'] },
+  { name: 'GRAS', match: ['gras'] },
+  { name: 'Fluke', match: ['fluke'] },
+]
+
+export function brandOf(manufacturer) {
+  const m = (manufacturer ?? '').toLowerCase()
+  if (!m) return null
+  const words = ` ${m.replace(/[^\p{L}\p{N}&]+/gu, ' ')} `
+  return BRANDS.find((b) => b.match.some((k) => words.includes(` ${k} `)))?.name ?? 'Overig'
+}

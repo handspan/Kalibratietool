@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { fetchInstruments } from '../lib/data'
-import { statusOf, STATUS, formatDate, CATEGORIES } from '../lib/status'
+import { statusOf, STATUS, formatDate, CATEGORIES, BRANDS, brandOf } from '../lib/status'
 import StatusBadge from '../components/StatusBadge'
 import Icon from '../components/Icon'
 
@@ -11,6 +11,7 @@ export default function Instruments() {
   const [q, setQ] = useState('')
   const [status, setStatus] = useState('')
   const [category, setCategory] = useState('')
+  const [brand, setBrand] = useState('')
   const [selected, setSelected] = useState(new Set())
 
   useEffect(() => { fetchInstruments().then(setItems).catch(() => setItems([])) }, [])
@@ -21,9 +22,14 @@ export default function Instruments() {
     return items.filter((i) =>
       (!status || statusOf(i) === status) &&
       (!category || i.category === category) &&
+      (!brand || brandOf(i.manufacturer) === brand) &&
       (!term || [i.code, i.name, i.serial_number, i.manufacturer, i.locations?.name]
         .some((v) => v?.toLowerCase().includes(term))))
-  }, [items, q, status, category])
+  }, [items, q, status, category, brand])
+
+  const counts = useMemo(() => (items ?? []).reduce((acc, i) => {
+    const b = brandOf(i.manufacturer); if (b) acc[b] = (acc[b] || 0) + 1; return acc
+  }, {}), [items])
 
   function toggle(id) {
     const next = new Set(selected)
@@ -63,6 +69,11 @@ export default function Instruments() {
           <option value="">Alle categorieën</option>
           {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
         </select>
+        <select className="field w-auto" value={brand} onChange={(e) => setBrand(e.target.value)} aria-label="Filter op merk">
+          <option value="">Alle merken</option>
+          {BRANDS.map((b) => <option key={b.name} value={b.name}>{b.name}{counts[b.name] ? ` (${counts[b.name]})` : ''}</option>)}
+          <option value="Overig">Overige merken</option>
+        </select>
       </div>
 
       {selected.size > 0 && (
@@ -100,7 +111,7 @@ export default function Instruments() {
                     <div className="font-medium">{i.name}</div>
                     <div className="text-sm text-slate">
                       <span className="condensed font-bold md:hidden">{i.code} · </span>
-                      {i.serial_number ? `SN ${i.serial_number}` : i.category}
+                      {[i.manufacturer, i.serial_number ? `SN ${i.serial_number}` : i.category].filter(Boolean).join(' · ')}
                     </div>
                     <div className="mt-1.5 md:hidden"><StatusBadge instrument={i} /></div>
                   </td>

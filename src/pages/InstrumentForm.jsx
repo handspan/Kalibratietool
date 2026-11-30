@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { fetchLocations, safeFileName } from '../lib/data'
-import { CATEGORIES, CATEGORY_EXAMPLES, addMonths } from '../lib/status'
+import { CATEGORIES, CATEGORY_EXAMPLES, BRANDS, addMonths } from '../lib/status'
 import Icon from '../components/Icon'
 
 const EMPTY = {
@@ -96,7 +96,8 @@ export default function InstrumentForm() {
         </div>
         <div>
           <label className="label" htmlFor="man">Fabrikant</label>
-          <input id="man" className="field" value={form.manufacturer} onChange={set('manufacturer')} />
+          <input id="man" list="brands" className="field" placeholder="Kies of typ een merk" value={form.manufacturer} onChange={set('manufacturer')} />
+          <datalist id="brands">{BRANDS.map((b) => <option key={b.name} value={b.name} />)}</datalist>
         </div>
         <div>
           <label className="label" htmlFor="mod">Type</label>
