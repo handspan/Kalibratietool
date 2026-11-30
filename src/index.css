@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+
+  --color-steel: #EDEFEA;      /* achtergrond: licht staalgrijs */
+  --color-plate: #FFFFFF;      /* panelen */
+  --color-graphite: #24302C;   /* tekst en navigatie */
+  --color-slate: #5C6862;      /* secundaire tekst */
+  --color-rule: #CDD3CC;       /* lijnen */
+  --color-machine: #3D5A50;    /* primaire knoppen, machinegroen */
+
+  --color-ok: #1F8A4C;
+  --color-warn: #D98E04;
+  --color-bad: #C2362B;
+  --color-away: #2F6DB5;       /* bij het kalibratielab */
+  --color-off: #7A827E;        /* buiten gebruik */
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-steel);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Smalle variant van Archivo voor codes en grote statusregels */
+.condensed { font-stretch: 70%; font-variation-settings: "wdth" 70; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 3px solid var(--color-machine); outline-offset: 2px; }
+
+.field {
+  @apply w-full rounded-md border border-rule bg-plate px-3 py-2.5 text-base text-graphite;
+}
+.field:focus { @apply border-machine outline-none ring-2 ring-machine/25; }
+.label { @apply mb-1 block text-sm font-medium text-slate; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-[15px] font-semibold transition-colors disabled:opacity-50;
+}
+.btn-primary { @apply btn bg-machine text-white hover:bg-graphite; }
+.btn-ghost { @apply btn border border-rule bg-plate text-graphite hover:border-slate; }
+.btn-danger { @apply btn border border-bad/40 bg-plate text-bad hover:bg-bad hover:text-white; }
+
+.panel { @apply rounded-lg border border-rule bg-plate; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  @page { margin: 10mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
